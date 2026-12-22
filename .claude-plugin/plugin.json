@@ -1,0 +1,10 @@
+{
+  "name": "marketplace-agent",
+  "description": "The Marketplace agent skill: 13 free Claude skills that sell your stuff on Facebook Marketplace. A whole listing from your photos, prices from real sold listings so you never price too low, professional product photos with Higgsfield that keep the item exactly as it is, answers to every \"is this still available?\", a house scanner, and the negotiator, which reads your Marketplace inbox, counters lowball offers, holds out for your price and sets up the pickup with whoever offers the most. Plus a pickup scheduler, the best time to post, price drops, cross-posting to eBay, OfferUp and Craigslist, bundles, a flip finder and a sales tracker. It never posts a listing for you, and never goes below your lowest price.",
+  "version": "2.0.0",
+  "author": { "name": "Maverick Maltin", "url": "https://mavgpt.ai" },
+  "homepage": "https://github.com/maverickmaltin/marketplace-skill",
+  "repository": "https://github.com/maverickmaltin/marketplace-skill",
+  "license": "MIT",
+  "keywords": ["facebook marketplace", "marketplace", "selling", "negotiation", "negotiator", "listings", "pricing", "sold prices", "product photos", "pickups", "resale", "flipping", "declutter"]
+}

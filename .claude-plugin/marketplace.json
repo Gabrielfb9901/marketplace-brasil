@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "marketplace-skill",
+  "description": "The Marketplace agent skill: 13 free Claude skills that sell your stuff on Facebook Marketplace",
+  "owner": { "name": "Maverick Maltin", "url": "https://mavgpt.ai" },
+  "plugins": [
+    {
+      "name": "marketplace-agent",
+      "description": "13 Claude skills for selling on Facebook Marketplace: listings from your photos, prices from real sold listings, product photos with Higgsfield, answers to every \"is this still available?\", a house scanner, and the negotiator, which counters lowball offers, holds out for your price and sets up the pickup. Plus pickups, timing, price drops, cross-posting, bundles, flips and sales.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/maverickmaltin/marketplace-skill"
+    }
+  ]
+}
