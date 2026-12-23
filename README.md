@@ -1,233 +1,266 @@
-# The Marketplace agent skill
+# Marketplace Brasil
 
-**Connect Claude to Facebook Marketplace, and it sells your stuff for you.** Thirteen free Claude
-skills, each doing a different job:
+**O Claude vende suas coisas no Marketplace por você.** São 13 habilidades grátis para o Claude,
+cada uma fazendo um trabalho diferente:
 
-- **The listing writer:** your whole listing from your photos: the title buyers search for, the
-  condition and an honest description.
-- **The price checker:** what that exact thing actually sold for recently, and what it's listed
-  for near you, so you never price it too low.
-- **The photo studio:** turns your own photos into professional product photos, with the item
-  kept exactly as it is.
-- **"Is this still available?":** every one answered, with your price and your pickup times.
-- **The house scanner:** photos of a room, and it tells you what's actually worth selling and for
-  how much.
-- **The negotiator:** goes through your Marketplace messages and negotiates with every buyer for
-  you. It counters lowball offers, holds out for your price and sets up the pickup with whoever
-  offers the most. It never goes below the lowest price you set.
+- **O redator de anúncio:** o anúncio inteiro a partir das suas fotos: o título que o comprador
+  busca, a condição e uma descrição honesta.
+- **O conferidor de preço:** por quanto aquele item está vendendo no Mercado Livre e por quanto
+  está anunciado perto de você no Marketplace e na OLX, para você não vender barato demais.
+- **O estúdio de fotos:** transforma as suas fotos em foto de produto profissional, com o item
+  exatamente como ele é.
+- **"Ainda está disponível?":** responde cada uma, com o seu preço e os seus horários de retirada.
+- **O scanner da casa:** fotos de um cômodo, e ele diz o que vale vender e por quanto.
+- **O negociador:** entra nas suas mensagens do Marketplace e negocia com cada comprador por você.
+  Faz contraproposta para oferta baixa, segura o seu preço e marca a retirada com quem oferecer
+  mais. Nunca vai abaixo do mínimo que você definiu, e não responde golpe.
 
-Plus a pickup scheduler, the best time to post, a relister, a cross-poster for eBay, OfferUp and
-Craigslist, a bundle builder, a flip finder and a sales tracker.
+E mais: marcar retirada, melhor horário para publicar, baixar o preço de anúncio parado, anunciar
+também na OLX, no Mercado Livre e no Enjoei, montar kits, achar coisa para revender e controlar
+as suas vendas.
 
-Free, MIT. No signup, no API key. **It never posts a listing for you, and the negotiator only
-replies inside the rules you set.** The photo studio uses your own Higgsfield credits and asks
-before spending any.
+Grátis, licença MIT. Sem cadastro, sem chave de API. **Ele nunca publica um anúncio por você, e o
+negociador só responde dentro das regras que você definir.** O estúdio de fotos usa os seus
+créditos do Higgsfield e pergunta antes de gastar.
 
-## Install in 30 seconds
+## Instalar em 30 segundos
 
-1. Open the **Claude desktop app** and click **Code**. Under the message box, keep **Local**
-   picked and choose a folder.
-2. Paste this link and say **install this skill**:
+1. Abra o **app do Claude no computador** e clique em **Code**. Embaixo da caixa de mensagem,
+   deixe **Local** marcado e escolha uma pasta.
+2. Cole este link e escreva **instala essa habilidade**:
 
 ```
-https://github.com/maverickmaltin/marketplace-skill
-install this skill
+https://github.com/Gabrielfb9901/marketplace-brasil
+instala essa habilidade
 ```
 
-3. Start a new Code chat, drag in a few photos of something you want to sell, and type `sell this`.
+3. Abra uma conversa nova no Code, arraste umas fotos de algo que você quer vender e escreva
+   `vende isso`.
 
-You need a paid Claude plan (Pro or higher), because the Code tab isn't on the Free plan. It has to
-be **Code**: pasting the link into a normal chat doesn't install anything.
+Você precisa de um plano pago do Claude (Pro ou acima), porque a aba Code não existe no plano
+grátis. Tem que ser no **Code**: colar o link numa conversa normal não instala nada.
 
-### What "install this skill" does
+### O que o "instala essa habilidade" faz
 
-It puts the 13 skill folders in `~/.claude/skills/`, where Claude Code finds your skills in every
-session. On a Mac, Linux, or Windows with Git Bash, that's one command, and it doesn't need Git:
+Ele coloca as 13 pastas de habilidade em `~/.claude/skills/`, onde o Claude Code encontra as suas
+habilidades em toda conversa. No Mac, no Linux ou no Windows com Git Bash, é um comando só, e não
+precisa de Git:
 
 ```bash
-mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -fsSL https://github.com/maverickmaltin/marketplace-skill/archive/refs/heads/main.tar.gz | tar -xz && cp -R marketplace-skill-main/skills/mp-* marketplace-skill-main/skills/negotiator . && rm -rf marketplace-skill-main && ls -d mp-* negotiator
+mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -fsSL https://github.com/Gabrielfb9901/marketplace-brasil/archive/refs/heads/main.tar.gz | tar -xz && cp -R marketplace-brasil-main/skills/mp-* marketplace-brasil-main/skills/negociador . && rm -rf marketplace-brasil-main && ls -d mp-* negociador
 ```
 
-It downloads this repo, copies the 13 skill folders across, deletes the download and lists what's
-installed: the twelve `mp-` skills and `negotiator`. To check the tools work:
+Ele baixa este repositório, copia as 13 pastas, apaga o download e lista o que foi instalado: as
+doze habilidades `mp-` e o `negociador`. Para conferir se as ferramentas funcionam:
 
 ```bash
-python3 -I ~/.claude/skills/negotiator/market.py flip --item "Aeron chair" --buy 150 --sold 420 455 390 510
+python3 -I ~/.claude/skills/negociador/market.py status
 ```
 
-A panel that says `GREAT` means it worked. Claude, if you're installing this for someone: run
-those two commands, then tell them to start a new Code chat (or type `/reload-skills` in this one)
-and say `sell this` with a few photos.
+Se aparecer o painel CONFIGURAÇÃO DO MARKETPLACE, funcionou. Numa instalação nova, a última linha
+diz que o negociador ainda não está pronto: é normal, porque falta a configuração, que ele pergunta
+na primeira vez. Depois de configurado, ela diz "NEGOCIADOR pronto".
 
-After installing:
+**Claude, se você está instalando para alguém:** rode esses dois comandos, e depois diga para a
+pessoa abrir uma conversa nova no Code (ou digitar `/reload-skills` nesta) e falar `vende isso`
+com algumas fotos.
 
-- **New skills show up in a new Code chat.** If typing `/mp-` shows nothing, start one, or type
-  `/reload-skills`.
-- **Python 3 runs the tools.** Check with `python3 --version`. On a Mac, if it's missing, a box
-  from Apple offers to install it for free. Click Install, wait, and try again.
-- **The negotiator needs Claude in Chrome** (next section), and so do the price checker, the
-  relister, the cross-poster and the flip finder.
-- **To update**, run the same command again. Your own files in `~/.claude/marketplace/` are left
-  alone.
-- **Had the first version (5 skills)?** Run it again, then remove the two old ones:
-  `rm -rf ~/.claude/skills/mp-reply ~/.claude/skills/scam-spotter`. The negotiator replaces them.
-- **To remove it all**, run
-  `rm -rf ~/.claude/skills/{negotiator,mp-list,mp-price,mp-photos,mp-available,mp-scan,mp-pickup,mp-timing,mp-relist,mp-crosspost,mp-bundle,mp-flip,mp-sales} ~/.claude/marketplace`
-  (the last folder holds your rules, prices, listings and sales: leave it off to keep them).
+Depois de instalar:
 
-### Other ways to install
+- **Habilidade nova aparece em conversa nova do Code.** Se digitar `/mp-` não mostrar nada, abra
+  uma conversa nova ou digite `/reload-skills`.
+- **O Python 3 roda as ferramentas.** Confira com `python3 --version`. No Mac, se não tiver, aparece
+  uma janela da Apple oferecendo instalar de graça. Clique em Instalar, espere e tente de novo.
+- **O negociador precisa do Claude in Chrome** (próxima seção), e o `/mp-preco`, o
+  `/mp-baixar-preco`, o `/mp-outros-sites` e o `/mp-revenda` também.
+- **Para atualizar,** rode o mesmo comando de novo. Os seus arquivos em `~/.claude/marketplace-brasil/`
+  ficam como estão.
+- **Para remover tudo,** rode
+  `rm -rf ~/.claude/skills/{negociador,mp-anuncio,mp-preco,mp-fotos,mp-disponivel,mp-casa,mp-retirada,mp-horario,mp-baixar-preco,mp-outros-sites,mp-kit,mp-revenda,mp-vendas} ~/.claude/marketplace-brasil`
+  (a última pasta guarda as suas regras, preços, anúncios e vendas: tire ela do comando se quiser
+  guardar).
 
-- **As a plugin**, inside Claude Code: `/plugin marketplace add maverickmaltin/marketplace-skill`,
-  then `/plugin install marketplace-agent@marketplace-skill`. Plugin commands get a prefix:
-  `/marketplace-agent:negotiator`.
-- **For one project only:** copy the `skills/` folders into that project's `.claude/skills/`
-  instead.
-- **No Claude Code?** Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You
-  lose the tools and the Chrome inbox, which is most of the point of the negotiator.
+### Outros jeitos de instalar
 
-## Connect Chrome
+- **Como plugin,** dentro do Claude Code: `/plugin marketplace add Gabrielfb9901/marketplace-brasil`,
+  depois `/plugin install marketplace-brasil@marketplace-brasil`. Os comandos de plugin ganham um
+  prefixo: `/marketplace-brasil:negociador`.
+- **Só para um projeto:** copie as pastas de `skills/` para dentro do `.claude/skills/` daquele
+  projeto.
+- **Sem Claude Code?** Cole qualquer `SKILL.md` no começo de uma conversa e ele funciona como um
+  modo. Você perde as ferramentas e a caixa de mensagens pelo Chrome, que é quase todo o sentido do
+  negociador.
 
-The negotiator works the way you would: in your own Chrome, where you're already logged in to
-Facebook. It uses the free [Claude in Chrome](https://support.claude.com/en/articles/12012173)
-extension, which comes with paid Claude plans.
+## Conectar o Chrome
 
-1. In Chrome, add **Claude in Chrome** from the Chrome Web Store and sign in with the same Claude
-   account.
-2. In the Claude app, click **Plugins** on the left (**Customize** on some accounts), then
-   **Connectors**, and switch on **Claude in Chrome**.
-3. Log in to Facebook in that Chrome yourself, as your personal profile.
+O negociador trabalha do jeito que você trabalharia: no seu próprio Chrome, onde você já está
+logado no Facebook. Ele usa a extensão grátis [Claude in Chrome](https://support.claude.com/en/articles/12012173),
+que vem nos planos pagos do Claude.
 
-Then start a new Code chat and say:
+1. No Chrome, instale o **Claude in Chrome** pela Chrome Web Store e entre com a mesma conta do
+   Claude.
+2. No app do Claude, abra os **Conectores** (ficam em **Personalizar**, ou **Plugins** em algumas
+   contas) e ligue o **Claude in Chrome**.
+3. Entre no Facebook nesse Chrome você mesmo, com o seu **perfil pessoal**.
 
-> Go through all my Marketplace messages, negotiate with every buyer for the highest price you can
-> get, and set up a pickup with whoever offers the most.
+Depois abra uma conversa nova no Code e fale:
 
-The first time, it asks a few things once: the lowest price you'd take for each item (private: it
-never goes in a listing or a message), where buyers pick up, when you're free and how you take
-payment. Then it reads every conversation, works out the right move for each buyer, writes each
-reply in your words, checks it against your rules and sends it.
+> Entra nas minhas mensagens do Marketplace, negocia com cada comprador pelo maior preço possível e
+> marca a retirada com quem oferecer mais.
 
-If Claude opens its own built-in browser instead, Facebook won't be logged in: say "use my
-Chrome", or set **Preferred browser** to Chrome in the app's Settings. In Claude Code in a
-terminal, start it with `claude --chrome`. If Facebook says "Pages can't use Marketplace", you're
-browsing as a Page: click your picture at the top right and switch to your own profile.
+Na primeira vez, ele pergunta algumas coisas, uma vez só: o mínimo que você aceita em cada item
+(é segredo: nunca entra num anúncio nem numa mensagem), onde a retirada acontece, quando você está
+livre e como você recebe (o padrão é Pix ou dinheiro). Depois ele lê cada conversa, decide a
+jogada certa para cada comprador, escreve cada resposta no seu jeito, confere com as suas regras e
+envia.
 
-## Connect Higgsfield (for the photo studio)
+Se o Claude abrir o navegador próprio dele em vez do seu Chrome, o Facebook não vai estar logado:
+fale "usa o meu Chrome", ou escolha o Chrome como navegador preferido nas Configurações do app. No
+Claude Code pelo terminal, comece com `claude --chrome`. Se o Facebook disser que Páginas não podem
+usar o Marketplace, você está navegando como uma Página: clique na sua foto no canto de cima, à
+direita, e troque para o seu perfil.
 
-The photo studio makes the product photos with [Higgsfield](https://higgsfield.ai). If Higgsfield
-is already connected to your Claude, there's nothing to do. If not, the skill walks you through
-it the first time:
+## Conectar o Higgsfield (para o estúdio de fotos)
 
-1. In the Claude app, click **Plugins** (**Customize** on some accounts), then **Connectors**.
-2. Click **Add**, choose **Custom connector**, name it Higgsfield and paste
+O estúdio de fotos faz as fotos de produto com o [Higgsfield](https://higgsfield.ai). Se o
+Higgsfield já está conectado ao seu Claude, não precisa fazer nada. Se não, a habilidade te guia
+na primeira vez:
+
+1. No app do Claude, abra os **Conectores** (em **Personalizar**, ou **Plugins** em algumas contas).
+2. Clique em **Adicionar**, escolha **Conector personalizado**, dê o nome Higgsfield e cole
    `https://mcp.higgsfield.ai/mcp`.
-3. Click **Connect**, sign in to Higgsfield, and start a new chat.
+3. Clique em **Conectar**, entre na sua conta do Higgsfield e abra uma conversa nova.
 
-**It uses your Higgsfield credits:** about 1.5 credits a photo (December 2026). It tells you the
-cost and asks before making any. No Higgsfield? It gives you a free way to do it with ChatGPT or
-Gemini instead.
+**Ele usa os seus créditos do Higgsfield:** cerca de 1,5 crédito por foto (dezembro de 2026). Ele
+diz o custo e pergunta antes de fazer qualquer foto. Não tem Higgsfield? Ele te passa um jeito
+grátis de fazer com o ChatGPT ou o Gemini.
 
-## Try these first
+## Fala isso
 
-| Say this | What you get |
+| Fala isso | O que você recebe |
 | --- | --- |
-| Drag in photos, then `sell this` | The whole listing, the price from real sales, a studio photo if you want one, and when to post |
-| *Go through all my Marketplace messages, negotiate with every buyer for the highest price you can get, and set up a pickup with whoever offers the most* | The negotiator: every buyer answered, lowballers countered, the pickup set with the best offer, and a report of what it did |
-| `/mp-scan` + photos of a room or closet | Everything worth selling, roughly what it's worth, what to bundle and the three to list first |
-| *What did this actually sell for?* + the item | Real sold prices, a list price and your private lowest |
-| `/mp-photos` + your photos | Clean product photos, checked against your real ones |
-| *Find me flips near me under $200* | Underpriced things near you, ranked by profit after fees |
-| *How much have I made?* | Every sale, your totals and how close you got to your asking prices |
+| Arraste fotos e escreva `vende isso` | O anúncio inteiro, o preço conferido, uma foto de estúdio se você quiser, e quando publicar |
+| *Entra nas minhas mensagens do Marketplace, negocia com cada comprador pelo maior preço possível e marca a retirada com quem oferecer mais* | O negociador: cada comprador respondido, contraproposta para oferta baixa, retirada marcada com a melhor oferta e um relatório do que ele fez |
+| `/mp-casa` + fotos de um cômodo ou armário | Tudo que vale vender, mais ou menos quanto vale, o que juntar num kit e as três coisas para anunciar primeiro |
+| *Quanto vale isso?* + o item | O que já vendeu no Mercado Livre, os preços anunciados perto de você, um preço de anúncio e o seu mínimo secreto |
+| *Responde todo mundo que perguntou se ainda está disponível* | Cada "ainda está disponível?" respondido, com preço, horários e local |
+| `/mp-fotos` + suas fotos | Fotos de produto limpas, conferidas com as suas fotos reais |
+| *Acha coisa pra revender perto de mim até R$ 1.000* | Coisas anunciadas barato perto de você, ordenadas pelo lucro estimado depois das taxas |
+| *Quanto eu já ganhei?* | Cada venda, os seus totais e quão perto você chegou dos preços que pediu |
 
-See it work first: [a sample negotiator run](examples/negotiator-sample.md) on made-up buyers.
+Quer ver antes? [Um exemplo do negociador](examples/exemplo-negociador.md), com compradores
+inventados.
 
-## The 13 skills
+## As 13 habilidades
 
-| Command | What it does |
+| Comando | O que faz |
 | --- | --- |
-| `/mp-list` | **Listing writer.** The whole listing from your photos: the title buyers search for, category, condition, an honest description and the photo order. "Sell this" runs the price and timing too, and offers a studio photo. |
-| `/mp-price` | **Price checker.** What that exact thing sold for recently (eBay sold listings, plus Mercari) and what it's listed for near you on Marketplace, read in your Chrome. Gives a list price and a private lowest price. |
-| `/mp-photos` | **Photo studio.** Professional product photos from your own photos with Higgsfield: clean background, better light, square crop. The item stays exactly as it is, scratches and all, and your real photos stay in the listing. |
-| `/mp-available` | **"Is this still available?"** Answers every one with your price, your pickup times and where. |
-| `/negotiator` | **The negotiator.** Reads your Marketplace inbox, counters lowball offers, holds out for your price and sets up the pickup with whoever offers the most, without asking you each time. Never goes below your lowest price. |
-| `/mp-scan` | **House scanner.** Photos of a room, closet or garage, and what's worth selling and for how much. |
-| `/mp-pickup` | **Pickup scheduler.** A time and a public spot with the buyer, in your calendar. |
-| `/mp-timing` | **Best time to post.** When to post so more buyers see it, with calendar reminders. |
-| `/mp-relist` | **Relister.** Drops the price on the plan you set (like 10% a week, never under your lowest) and renews listings that aren't selling. |
-| `/mp-crosspost` | **Cross-poster.** The same listing on eBay, OfferUp and Craigslist, filled in for you, stopping before the last button. |
-| `/mp-bundle` | **Bundle builder.** Groups small stuff into bundles that sell faster, priced so you never go under your lowest. |
-| `/mp-flip` | **Flip finder.** Things near you listed for far less than they sell for, ranked by profit after fees. |
-| `/mp-sales` | **Sales tracker.** Everything you sold and what you made, by month, with flip profit. |
+| `/mp-anuncio` | **Redator de anúncio.** O anúncio inteiro a partir das suas fotos: o título que o comprador busca, categoria, condição, uma descrição honesta e a ordem das fotos. "Vende isso" também confere o preço e o horário, e oferece uma foto de estúdio. |
+| `/mp-preco` | **Conferidor de preço.** O que aquele item já vendeu no Mercado Livre e por quanto está anunciado perto de você no Marketplace, na OLX e no Mercado Livre, lido no seu Chrome. Separa venda de preço pedido, diz quantos anúncios achou, e dá um preço de anúncio e um mínimo secreto. |
+| `/mp-fotos` | **Estúdio de fotos.** Foto de produto profissional a partir das suas fotos, com o Higgsfield: fundo limpo, luz melhor, corte quadrado. O item fica exatamente como é, com riscos e tudo, e as suas fotos reais continuam no anúncio. |
+| `/mp-disponivel` | **"Ainda está disponível?"** Responde cada uma com o seu preço, os seus horários de retirada e o local. |
+| `/negociador` | **O negociador.** Lê a caixa de mensagens do Marketplace, faz contraproposta para oferta baixa, segura o seu preço e marca a retirada com quem oferecer mais, sem te perguntar toda hora. Nunca vai abaixo do seu mínimo e não responde golpe. |
+| `/mp-casa` | **Scanner da casa.** Fotos de um cômodo, armário ou garagem, e o que vale vender e por quanto. |
+| `/mp-retirada` | **Marcar retirada.** Um horário e um lugar público com o comprador, na sua agenda. |
+| `/mp-horario` | **Melhor horário para publicar.** Quando publicar para mais compradores verem, com lembretes na agenda. |
+| `/mp-baixar-preco` | **Baixar preço.** Reduz o preço no plano que você definir (como 10% por semana, nunca abaixo do mínimo) e renova anúncio parado. |
+| `/mp-outros-sites` | **Outros sites.** O mesmo anúncio na OLX, no Mercado Livre e no Enjoei (roupa, calçado e acessório), preenchido para você, parando antes do último botão. |
+| `/mp-kit` | **Montar kits.** Junta coisas pequenas em kits, com um preço que nunca fica abaixo dos seus mínimos. |
+| `/mp-revenda` | **Achar revenda.** Coisas anunciadas perto de você bem abaixo do que valem, ordenadas pelo lucro estimado depois das taxas. Só lê: nunca manda mensagem nem compra. |
+| `/mp-vendas` | **Controle de vendas.** Tudo que você vendeu e quanto fez, mês a mês, com o lucro de revenda. |
 
-## How the negotiator works
+## Como o negociador funciona
 
-You set your rules once. It follows them every time:
+Você define as regras uma vez. Ele segue toda vez:
 
-- **Your lowest price is the floor.** It never offers or accepts less, and no buyer ever sees it.
-- **It counters in steps.** A lowball gets a counter near your price, then a smaller step, then a
-  final offer, then a friendly "it's here if you change your mind".
-- **Whoever offers the most gets the pickup.** Everyone else goes on a backup list. If the pickup
-  falls through, it asks you before going to the next buyer.
-- **Pickups happen where and when you said.** Your public spot and your free times (big furniture
-  from your home, with the address sent by you). Each pickup goes in your calendar.
-- **It asks you about anything outside your rules:** trades, shipping, delivery, holds, other
-  items, or a question the listing doesn't answer.
-- **It doesn't answer the classic scams.** A buyer who asks for a code sent to your phone, sends a
-  link, wants to pay by check or gift card, or sends someone else to collect gets no reply, and
-  you get told why.
-- **Every reply is checked before it goes:** the right price, no phone number or home address, no
-  payment you don't take, nothing about other buyers, and short.
+- **O seu mínimo é o piso.** Ele nunca oferece nem aceita menos, e nenhum comprador vê esse número.
+- **Ele faz contraproposta aos poucos.** Uma oferta baixa recebe uma contraproposta perto do seu
+  preço, depois um degrau menor, depois a última oferta, depois um educado "se mudar de ideia, está
+  aqui".
+- **Quem oferece mais fica com a retirada.** Os outros vão para uma lista de reserva. Se a retirada
+  não acontecer, ele te pergunta antes de chamar o próximo.
+- **A retirada acontece onde e quando você disse.** No seu lugar público e nos seus horários livres
+  (coisa grande pode sair da sua casa, com o endereço mandado por você). Cada retirada vai para a
+  sua agenda.
+- **Ele te pergunta tudo que sai das suas regras:** troca, envio, entrega, reserva, outros itens, ou
+  uma pergunta que o anúncio não responde.
+- **Ele não responde os golpes comuns.** Comprador que pede código que chegou por SMS ou WhatsApp,
+  manda link de pagamento ou de "garantia", manda comprovante de Pix antes do dinheiro cair, fala em
+  Pix agendado, quer pagar a mais e pedir troco, manda motoboy com pagamento por link ou pede CPF ou
+  foto de documento fica sem resposta, e você fica sabendo o motivo.
+- **Pix só conta depois de aparecer no app do seu banco.** Comprovante, print ou e-mail não é
+  dinheiro.
+- **Cada resposta é conferida antes de sair:** o preço certo, sem telefone nem endereço, sem forma
+  de pagamento que você não aceita, nada sobre outros compradores, e curta.
 
-Autopilot is your choice. Off, it shows you every reply first and sends after your yes. On, it
-sends the replies your rules allow, one at a time like you would, and asks you about the rest. Say
-"autopilot off" any time. To keep it going while your computer is on: `/loop 30m /negotiator`.
+O piloto automático é escolha sua. Desligado, ele te mostra cada resposta antes e só envia depois do
+seu sim. Ligado, ele envia as respostas que as suas regras permitem, uma por vez, como você faria, e
+te pergunta o resto. Fale "desliga o piloto automático" quando quiser. Para deixar rodando enquanto
+o computador estiver ligado: `/loop 30m /negociador`.
 
-## The tools
+## As ferramentas
 
-Four small tools do the math, on plain Python 3.9 or newer with nothing to install:
+Quatro ferramentas pequenas fazem as contas, com Python 3.9 ou mais novo e nada para instalar:
 
 ```bash
-python3 -I skills/negotiator/market.py plan inbox.json          # the right move for every buyer
-python3 -I skills/negotiator/market.py check 1 "Yes, it's still available"   # checks a reply against your rules
-python3 -I skills/mp-price/comps.py --sold 55 60 62 70 80 90    # list price and lowest from real sales
-python3 -I skills/mp-timing/when.py --item "oak dresser" --ics dresser.ics   # when to post, with reminders
-python3 -I skills/mp-photos/studio.py prompt                    # the photo studio's keep-it-real prompt
+python3 -I skills/negociador/market.py plan inbox.json          # a jogada certa para cada comprador
+python3 -I skills/negociador/market.py check 1 'Oi! Está disponível sim, sai por R$ 3.200.'   # confere uma resposta com as suas regras
+python3 -I skills/mp-preco/comps.py --sold 2900 3000 3100 3200 --asking 2800 3500   # preço de anúncio e mínimo
+python3 -I skills/mp-horario/when.py --item "Geladeira Brastemp 375L" --ics geladeira.ics   # quando publicar, com lembretes
+python3 -I skills/mp-fotos/studio.py prompt                    # o prompt do estúdio que mantém o item real
 ```
 
-`market.py` also runs the pickups, price drops, bundles, flips, the house scan and your sales
-(`python3 -I skills/negotiator/market.py --help`).
+O `market.py` também cuida das retiradas, das reduções de preço, dos kits, da revenda, do scanner
+da casa e das suas vendas (`python3 -I skills/negociador/market.py --help`).
 
-## The fine print
+## Letras miúdas
 
-**It never posts a listing.** You post. The cross-poster fills in eBay, OfferUp and Craigslist and
-stops before the last button.
+**Ele nunca publica um anúncio por você.** Quem publica é você. O `/mp-outros-sites` preenche a
+OLX, o Mercado Livre e o Enjoei e para antes do último botão.
 
-**The negotiator sends real messages.** With autopilot on, it replies to buyers who messaged you
-first, inside your rules, one message at a time. Sending lots of messages fast can get an account
-limited, so it doesn't. Use it on your own account, for your own stuff.
+**O negociador manda mensagens de verdade.** Com o piloto automático ligado, ele responde quem te
+escreveu primeiro, dentro das suas regras, uma mensagem por vez. O Facebook pode limitar a conta
+que manda muita mensagem rápido, por isso ele não faz isso. Use na sua própria conta, para as suas
+próprias coisas.
 
-**Sold means sold.** The price checker counts real sales, not asking prices, and says how many it
-found. Prices near you are shown as asking prices. If it can't find enough sales, it says so.
+**Preço anunciado não é preço de venda.** O conferidor de preço separa o que já vendeu do que só
+está anunciado, e diz quantos anúncios achou de cada tipo. Se achar pouco, ele avisa.
 
-**The photo studio doesn't fake it.** It changes the background and the light, not the item.
-Claude checks every photo against your real one and throws out any that changed the item, and
-your real photos always go in the listing too.
+**O estúdio de fotos não engana.** Ele muda o fundo e a luz, não o item. O Claude confere cada foto
+com a sua foto real e descarta qualquer uma que mudou o item, e as suas fotos reais sempre entram
+no anúncio também.
 
-**The flip finder only reads.** It never messages a seller or buys anything, and profit is an
-estimate from past sales.
+**O `/mp-revenda` só lê.** Ele nunca manda mensagem para vendedor nem compra nada, e o lucro é uma
+estimativa, não uma promessa.
 
-**It never logs in for you.** Everything happens in your own browser, signed in by you. It never
-types a password or does an "are you human" check.
+**Ele nunca entra na conta por você.** Tudo acontece no seu próprio navegador, com você logado. Ele
+nunca digita senha nem resolve "não sou robô".
 
-**Nothing invents a fact.** If the photos don't show it and you didn't say it, it isn't in the
-listing.
+**Nada inventa fato.** Se a foto não mostra e você não disse, não entra no anúncio.
 
-**Your files stay yours.** Everything is saved on your computer in `~/.claude/marketplace/`: your
-rules, prices, listings, deals and sales.
+**Os seus arquivos são seus.** Tudo fica salvo no seu computador, em `~/.claude/marketplace-brasil/`:
+as suas regras, preços, anúncios, negócios e vendas.
 
-**Not made by Facebook.** This isn't affiliated with Meta, Facebook, eBay, Mercari, OfferUp,
-Craigslist or Higgsfield.
+**Não é do Facebook.** Este projeto não tem ligação com o Facebook ou a Meta, a OLX, o Mercado
+Livre, o Enjoei nem o Higgsfield.
 
-## License
+## Créditos
 
-MIT. Use it, change it, share it.
+Adaptação brasileira de [marketplace-skill](https://github.com/maverickmaltin/marketplace-skill),
+de Maverick Maltin (licença MIT). O que mudou nesta versão:
+
+- tudo em português do Brasil, com os comandos em português (`/negociador`, `/mp-anuncio`,
+  `/mp-preco` e os outros);
+- o preço: no lugar das vendas do eBay e da Mercari, que não existem aqui, entram os anúncios do
+  Mercado Livre que já venderam e os preços anunciados no Marketplace, na OLX e no Mercado Livre;
+- o pagamento padrão virou Pix ou dinheiro, e o negociador conhece os golpes mais comuns no Brasil
+  (código por SMS ou WhatsApp, link de pagamento falso, comprovante de Pix, Pix agendado, troco,
+  motoboy, pedido de CPF);
+- outros sites: OLX, Mercado Livre e Enjoei no lugar de eBay, OfferUp e Craigslist;
+- reais, datas no formato brasileiro, fuso de São Paulo, e feriados e épocas do ano do Brasil.
+
+Adaptação por Gabriel Barbosa ([@gabrielbarbosa.oficial](https://www.instagram.com/gabrielbarbosa.oficial/)).
+
+## Licença
+
+MIT. Use, mude, compartilhe. Veja o arquivo [LICENSE](LICENSE).

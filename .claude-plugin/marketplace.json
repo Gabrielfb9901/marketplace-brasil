@@ -1,15 +1,15 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "marketplace-skill",
-  "description": "The Marketplace agent skill: 13 free Claude skills that sell your stuff on Facebook Marketplace",
-  "owner": { "name": "Maverick Maltin", "url": "https://mavgpt.ai" },
+  "name": "marketplace-brasil",
+  "description": "Marketplace Brasil: 13 habilidades grátis para o Claude vender suas coisas no Facebook Marketplace. Adaptação brasileira de marketplace-skill, de Maverick Maltin (MIT).",
+  "owner": { "name": "Gabriel Barbosa", "url": "https://www.instagram.com/gabrielbarbosa.oficial/" },
   "plugins": [
     {
-      "name": "marketplace-agent",
-      "description": "13 Claude skills for selling on Facebook Marketplace: listings from your photos, prices from real sold listings, product photos with Higgsfield, answers to every \"is this still available?\", a house scanner, and the negotiator, which counters lowball offers, holds out for your price and sets up the pickup. Plus pickups, timing, price drops, cross-posting, bundles, flips and sales.",
+      "name": "marketplace-brasil",
+      "description": "13 habilidades do Claude para vender no Facebook Marketplace: anúncio a partir das suas fotos, preço conferido no Mercado Livre, na OLX e no Marketplace, fotos de produto com o Higgsfield, resposta para cada \"ainda está disponível?\", scanner da casa e o negociador, que faz contraproposta, segura o seu preço, não responde golpe e marca a retirada. E mais: retirada, horário, baixar preço, OLX, Mercado Livre e Enjoei, kits, revenda e vendas. Adaptação brasileira de marketplace-skill, de Maverick Maltin (MIT).",
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/maverickmaltin/marketplace-skill"
+      "homepage": "https://github.com/Gabrielfb9901/marketplace-brasil"
     }
   ]
 }
